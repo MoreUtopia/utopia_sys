@@ -47,3 +47,31 @@ pub fn syscall_arch(
     }
     ret
 }
+
+#[cfg(target_arch = "aarch64")]
+#[inline(always)]
+pub fn syscall_arch(
+    num: usize,
+    a1: usize,
+    a2: usize,
+    a3: usize,
+    a4: usize,
+    a5: usize,
+    a6: usize,
+) -> isize {
+    let ret: isize;
+    unsafe {
+        asm!(
+            "svc 0",
+            inlateout("x0") num => ret,
+            in("x1") a1,
+            in("x2") a2,
+            in("x3") a3,
+            in("x4") a4,
+            in("x5") a5,
+            in("x6") a6,
+            options(nostack, preserves_flags)
+        );
+    }
+    ret
+}

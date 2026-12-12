@@ -2,10 +2,14 @@
 
 #[cfg(not(all(
     target_os = "none",
-    any(target_arch = "x86_64", target_arch = "riscv64")
+    any(
+        target_arch = "x86_64",
+        target_arch = "riscv64",
+        target_arch = "aarch64"
+    )
 )))]
 compile_error!(
-    "This library only supports x86_64-unknown-none and riscv64gc-unknown-none-elf which are only supported by utopia kernel targets."
+    "This library only supports x86_64-unknown-none, riscv64gc-unknown-none-elf and aarch64-unknown-none which are only supported by utopia kernel targets."
 );
 
 #[cfg(feature = "panic-handler")]
