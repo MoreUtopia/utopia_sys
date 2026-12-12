@@ -6,7 +6,7 @@ To create a program first check how to do it by seeing how /utest works.
 
 ## Supported architectures
 
-All supported by Utopia kernel (`riscv64`, `x86_64`)
+All supported by Utopia kernel
 
 ## API
 
